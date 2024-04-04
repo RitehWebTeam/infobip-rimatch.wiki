@@ -43,7 +43,7 @@ RiMatch is a dating application which helps users find connections by creating p
 [![Maven][maven]][maven-url]
 [![MongoDB][mongodb]][mongodb-url]
 
-#### Other
+### Other
 
 [![Docker][docker]][docker-url]
 
