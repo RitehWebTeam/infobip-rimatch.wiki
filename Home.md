@@ -12,7 +12,7 @@ Looking to expand your social circle? RiMatch takes the legwork out of meeting n
 
 RiMatch is a dating application which helps users find connections by creating profiles, matching them with others based on preferences, and enabling communication through chat. 
 
-### Features
+## Features
 
 - User Profile Creation:
   - During registration, users enter their name, gender, date of birth, email address, and password.
@@ -29,15 +29,15 @@ RiMatch is a dating application which helps users find connections by creating p
 - Authentication:
   - The application uses JWT tokens for authentication.
 
-### Technologies
+## Technologies
 
-#### Frontend
+### Frontend
 
 [![React][React.js]][React-url]
 [![TypeScript][TypeScript]][TypeScript-url]
 [![TailwindCSS][tailwindcss]][tailwindcss-url]
 
-#### Backend
+### Backend
 
 [![Spring boot][Springboot]][Springboot-url]
 [![Maven][maven]][maven-url]
