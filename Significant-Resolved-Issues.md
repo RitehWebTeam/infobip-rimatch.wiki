@@ -57,3 +57,11 @@ The current solution needed users to know about this problem and then manually w
 It would be much better if the files always had the correct line endings set automatically.
 
 Again, after some research a useful GitHub docs [page](https://docs.github.com/en/get-started/getting-started-with-git/configuring-git-to-handle-line-endings) was discovered which talked about the `.gitattributes` file which allows configuration of line endings for different file types, this was exactly what was needed. Furthermore, a [GitHub repo](https://github.com/gitattributes/gitattributes) containing `.gitattributes` templates for different project types was found and it was used to create a `.gitattributes` file which covered our entire project.
+
+## APK build not connecting to backend
+
+### The Problem
+After building the mobile app with `eas build` as APK, we noticed we could not log in to the app. Axios was returning default `Network error` and nothing else. Prior to that App was working in development mode. Problem only occurred in production mode.
+
+### The Solution
+The solution was found on this on expo's github [page](https://github.com/expo/expo/issues/22887) under closed issues. User that solved the issue for us suggested that we add a line of code in AndroidManifest file. The line that solved the issues was `android:usesCleartextTraffic="true"` which was added in application part of the manifest. After that no new issues regarding backend presented.
