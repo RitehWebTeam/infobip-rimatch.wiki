@@ -4,10 +4,10 @@ This roadmap outlines the key features and functionalities planned for the devel
 
 ## Overview
 
-- [ ] Blocking users
+- [x] Blocking users
 - [ ] Reporting users
-- [ ] Saving images to S3
-- [ ] Image gallery
+- [x] Saving images to S3
+- [x] Image gallery
 - [ ] Design improvements
 - [ ] Improved recommendation algorithm
   - [ ] Geolocation
