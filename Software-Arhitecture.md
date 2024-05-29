@@ -13,12 +13,12 @@ Example: The findMatch, finishMatch, findPotentialMatches, and getAllSuccessfulM
 The service layer contains the business logic. Services handle data processing and enforce business rules.
 Example: The service methods provided handle match operations and filtering potential matches based on user preferences.
 
--Repositories:
+- Repositories:
 
 Repositories interact with the database, abstracting the data persistence logic. They provide CRUD operations and custom queries.
 Example: matchRepository is used to find and save match data, likely extending a JPA repository or a MongoDB repository interface.
 
--Models and DTOs:
+- Models and DTOs:
 
 Models represent the domain entities corresponding to the database schema.
 DTOs (Data Transfer Objects) are used to transfer data between different layers and to the frontend, ensuring a clear separation between internal and external data representations.
@@ -31,11 +31,11 @@ The frontend is implemented in React, a popular JavaScript library for building 
 React components represent the UI elements, enabling modular and reusable code.
 
 
--API Integration:
+- API Integration:
 
 The frontend uses libraries like Axios  API to make HTTP requests to the backend, sending and receiving data asynchronously.
 
--Routing:
+- Routing:
 
 React Router handles navigation and routing within the application, providing a seamless user experience.
 
