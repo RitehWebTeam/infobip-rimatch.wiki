@@ -205,4 +205,51 @@ M=E−N+2P
 M=10−5+2×1
 M=10−5+2
 M=7
-## Complex code section 3
+
+## Profiling Overview
+
+### Tools and Methods
+Profiling was conducted using the built-in IntelliJ profiler in IntelliJ IDEA. The requests were simulated through a [Postman run](https://blog.postman.com/postman-api-performance-testing/).
+
+### Profiling Results
+In the profiling output, the yellow-highlighted methods represent our application-specific methods.
+
+#### Key Findings
+1. **`JwtAuthenticationFilter.doFilterInternal` Method**
+   - This method appears to consume a significant amount of processing time.
+   - Filters in a web application act like middleware, executing on each request.
+   - Upon closer inspection, our custom code within this filter takes approximately 250 ms.
+   - The majority of the time is spent in the `doFilter` method of the next filter, which proceeds to call the subsequent filter in the chain.
+   - Conclusion: Our implementation in this method is performing adequately.
+
+2. **Fetching Matched Users**
+   - Methods related to fetching single or multiple matched users show potential for performance improvements.
+   - These methods search the matches collection using user IDs stored under the fields `firstUserId` and `secondUserId`.
+   - **Potential Issue**: These fields are not indexed, leading to slower search operations.
+   - Optimization Suggestion: Index the `firstUserId` and `secondUserId` fields to improve search performance.
+
+### Detailed Analysis
+Below are screenshots from the profiling session:
+
+#### Overall Profiling Summary
+![Profiling Summary](https://github.com/RitehWebTeam/infobip-rimatch/assets/79477906/137f2072-6733-4265-8109-d07a6714bacc)
+This summary highlights the methods consuming the most processing time. The `JwtAuthenticationFilter.doFilterInternal` is a notable entry.
+
+#### Method Call Details
+![Method Call Details](https://github.com/RitehWebTeam/infobip-rimatch/assets/79477906/564a51b4-c796-4475-a178-74673009ac58)
+This detail shows the breakdown of time spent in various methods within the application.
+
+#### Profiling Insights on Fetching Matches
+![Fetching Matches](https://github.com/RitehWebTeam/infobip-rimatch/assets/79477906/a47bce8a-09e4-4ff5-903b-234d4ec9586e)
+The time spent on fetching matched users indicates a potential slowdown due to the lack of indexing on critical fields.
+
+### Recommendations
+1. **Optimize Filtering Process**:
+   - Review the `JwtAuthenticationFilter.doFilterInternal` implementation to ensure it’s as efficient as possible.
+   - Consider optimizing or simplifying the logic if feasible, though current performance seems reasonable.
+
+2. **Index Database Fields**:
+   - Index the `firstUserId` and `secondUserId` fields in the matches collection to enhance search performance.
+   - This should significantly reduce the time required for fetching matched users.
+
+By addressing these areas, we can improve the overall performance of the application, ensuring faster response times and a smoother user experience.
